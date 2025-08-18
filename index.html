@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Age of Kali - Kali Yuga Explained</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&family=Noto+Sans+Devanagari&family=Alegreya:wght@400;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://unpkg.com/swup@3"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <style>
+        :root {
+            --primary-dark: #0f0f0f;
+            --primary-light: #f0e6d2;
+            --accent-red: #d72323;
+            --accent-gold: #daa520;
+            --accent-blue: #1e90ff;
+        }
+        
+        body {
+            font-family: 'Tinos', serif;
+            background-color: var(--primary-dark);
+            color: var(--primary-light);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        
+        .sanskrit {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--accent-red), var(--accent-gold));
+        }
+        
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse 5s infinite;
+        }
+        
+        @keyframes float1 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(20px, 20px) rotate(5deg); }
+        }
+        @keyframes float2 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-10px, 10px) rotate(-3deg); }
+        }
+        @keyframes float3 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(15px, -15px) rotate(7deg); }
+        }
+        .animate-float1 { animation: float1 8s ease-in-out infinite; }
+        .animate-float2 { animation: float2 10s ease-in-out infinite; }
+        .animate-float3 { animation: float3 12s ease-in-out infinite; }
+        .animate-progress { animation: progress 2s ease-in-out infinite; }
+        @keyframes progress {
+            0% { width: 0; margin-left: 0; }
+            50% { width: 100%; margin-left: 0; }
+            100% { width: 0; margin-left: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cosmic Particles Background (with pointer-events:none) -->
+    <div id="particles-js" class="fixed inset-0 z-0 pointer-events-none"></div>
+    <!-- Apocalyptic Warning Banner -->
+    <div class="bg-red-900 text-white py-3 px-4 text-center">
+        <p class="animate-pulse-slow">⚠️ Warning: We are living in the darkest phase of Kali Yuga ⚠️</p>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="relative h-screen overflow-hidden">
+        <div class="absolute inset-0 bg-black/60 z-10"></div>
+        <div class="absolute top-1/4 left-1/4 w-8 h-8 rounded-full bg-red-500/30 backdrop-blur-sm animate-float1"></div>
+        <div class="absolute top-1/3 right-1/3 w-4 h-4 rounded-full bg-yellow-400/30 backdrop-blur-sm animate-float2"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-6 h-6 rounded-full bg-blue-400/30 backdrop-blur-sm animate-float3"></div>
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5007fe48-06c3-4bda-b6be-6bc8de675b0b.png" alt="Dark apocalyptic landscape with crumbling temples and red skies" class="absolute inset-0 w-full h-full object-cover" />
+        
+        <div class="container mx-auto relative z-20 h-full flex flex-col justify-center items-center px-4">
+            <h1 class="text-6xl md:text-8xl font-bold mb-6 text-center text-red-500">
+                <span class="block" id="kali-title">कलियुग</span>
+                <span class="block mt-4 text-4xl md:text-6xl text-yellow-400" id="age-title">THE AGE OF KALI</span>
+            </h1>
+            
+            <p class="text-xl md:text-2xl max-w-3xl text-center mb-8">
+                "The Iron Age of quarrel and hypocrisy where virtue diminishes and evil prevails"
+            </p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                <div class="bg-black/50 p-4 border border-yellow-600 rounded-lg text-center">
+                    <p class="text-3xl font-bold text-red-400">4,32,000</p>
+                    <p class="text-sm">Human Years Duration</p>
+                </div>
+                <div class="bg-black/50 p-4 border border-yellow-600 rounded-lg text-center">
+                    <p class="text-3xl font-bold text-red-400">5,000+</p>
+                    <p class="text-sm">Years Elapsed</p>
+                </div>
+                <div class="bg-black/50 p-4 border border-yellow-600 rounded-lg text-center">
+                    <p class="text-3xl font-bold text-red-400">20%</p>
+                    <p class="text-sm">Virtue Remaining</p>
+                </div>
+                <div class="bg-black/50 p-4 border border-yellow-600 rounded-lg text-center">
+                    <p class="text-3xl font-bold text-red-400">Kalki</p>
+                    <p class="text-sm">Final Avatar</p>
+                </div>
+            </div>
+            
+            <div class="flex justify-center mb-8">
+                <a href="chiranjeevis.html" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded-lg transition-all flex items-center">
+                    <span class="mr-2">Meet the Chiranjeevis</span>
+                    <span>&#8594;</span>
+                </a>
+            </div>
+
+            <button id="scrollDownBtn" class="absolute bottom-10 left-1/2 -translate-x-1/2 bg-transparent border-2 border-yellow-400/50 text-yellow-400 rounded-full w-12 h-12 flex items-center justify-center animate-pulse group z-50">
+                <span class="group-hover:translate-y-1 transition-transform">↓</span>
+                <div class="absolute top-full mt-2 w-24 h-1 bg-yellow-400/30 rounded-full overflow-hidden">
+                    <div class="h-full bg-yellow-400 animate-progress"></div>
+                </div>
+            </button>
+        </div>
+    </section>
+    
+    <!-- Navigation Timeline -->
+    <nav class="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-yellow-600/30">
+        <div class="container mx-auto px-4">
+            <ul class="flex overflow-x-auto py-4 gap-6 relative z-50">
+                <li><a href="#introduction" class="text-yellow-400 hover:text-red-400 whitespace-nowrap">Introduction</a></li>
+                <li><a href="#characteristics" class="text-white hover:text-yellow-400 whitespace-nowrap">64 Characteristics</a></li>
+                <li><a href="#shlokas" class="text-white hover:text-yellow-400 whitespace-nowrap">Sacred Shlokas</a></li>
+                <li><a href="#avatars" class="text-white hover:text-yellow-400 whitespace-nowrap">Divine Avatars</a></li>
+                <li><a href="#prophecies" class="text-white hover:text-yellow-400 whitespace-nowrap">Modern Prophecies</a></li>
+                <li><a href="#remnants" class="text-white hover:text-yellow-400 whitespace-nowrap">Virtuous Remnants</a></li>
+                <li><a href="#kalki" class="text-white hover:text-yellow-400 whitespace-nowrap">Kalki Avatar</a></li>
+                <li><a href="#calculator" class="text-white hover:text-yellow-400 whitespace-nowrap">Kali Yuga Calculator</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- Sanatana Dharma Proofs -->
+        <section id="proofs" class="mb-24 pt-20">
+            <h2 class="text-4xl font-bold mb-8 pb-4 border-b border-yellow-600/50 flex items-center">
+                <span class="sanskrit mr-4">प्रमाणानि</span>
+                <span>Scientific Proofs of Sanatana Dharma</span>
+            </h2>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="relative overflow-hidden rounded-xl border border-yellow-600/30 group">
+                        <div class="absolute inset-0 flex items-start justify-end p-4">
+                            <div class="bg-black/80 rounded-lg p-3 max-w-xs">
+                                <p class="text-yellow-400 text-sm">"Ancient river descriptions (Saraswati) match satellite imagery of paleochannels"</p>
+                            </div>
+                        </div>
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/075eb8ad-5f84-4cc5-bdc2-809a08c1cea1.png" alt="Ancient temples still standing after thousands of years" class="w-full transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-black/40 p-6 rounded-lg border-l-4 border-blue-500">
+                        <h3 class="text-2xl font-bold mb-4 text-blue-400">Archaeological Evidence</h3>
+                        <ul class="space-y-3 marker:text-yellow-400 list-disc pl-6">
+                            <li>Dwarka underwater city findings match Mahabharata descriptions</li>
+                            <li>Carbon dating of Harappan sites confirms Vedic timeline</li>
+                            <li>Ram Setu geological structure visible from space</li>
+                            <li>Temple acoustics demonstrate ancient knowledge of sound harmonics (Thanjavur temple pillars)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-black/40 p-6 rounded-lg border-l-4 border-green-500">
+                        <h3 class="text-2xl font-bold mb-4 text-green-400">Medical Evidence</h3>
+                        <ul class="space-y-3 marker:text-yellow-400 list-disc pl-6">
+                            <li>Sushruta's surgical techniques (3000 BCE) match modern practices</li>
+                            <li>Ayurvedic descriptions of human anatomy precede Western medicine</li>
+                            <li>Marma points correspond to modern neural reflex points</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-black/40 p-6 rounded-lg border-l-4 border-red-500">
+                        <h3 class="text-2xl font-bold mb-4 text-red-400">Astronomical Validation</h3>
+                        <ul class="space-y-3 marker:text-yellow-400 list-disc pl-6">
+                            <li>Planetary positions described in Mahabharata match 3102 BCE sky charts</li>
+                            <li>Nakshatra calculations remain accurate after millennia</li>
+                            <li>Eclipse predictions in ancient texts match modern astronomy</li>
+                            <li>Vedic mathematics algorithms validated by modern computer science</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Introduction -->
+        <section id="introduction" class="mb-24 scroll-mt-20">
+            <h2 class="text-4xl font-bold mb-8 pb-4 border-b border-yellow-600/50 flex items-center">
+                <span class="sanskrit mr-4">प्रवेशः</span>
+                <span>Introduction to Kali Yuga</span>
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <p class="text-lg mb-6">
+                        Kali Yuga (कलियुग) is the fourth and present age of the world cycle in Hindu cosmology. It is described as the age of darkness, ignorance, and sin where humanity deviates from spiritual wisdom and righteousness.
+                    </p>
+                    
+                    <div class="bg-black/30 p-6 border-l-4 border-yellow-500 mb-6">
+                        <p class="sanskrit text-xl mb-4">
+                            धर्मं जैमिनयः प्राहुरधर्मं तद्विपर्ययम्।<br>
+                            धर्मस्य पादेन न्यूनं न्यूनं कलियुगं विदुः॥
+                        </p>
+                        <p class="italic">
+                            "Dharma stands on four legs in Satya Yuga, three in Treta, two in Dwapara, and just one in Kali Yuga."<br>
+                            — Vishnu Purana 6.1.17
+                        </p>
+                    </div>
+                    
+                    <p class="mb-6">
+                        The kali-yuga is described to last for 432,000 human years (1,200 divine years) with current estimates suggesting we've passed approximately 5,000 years since its beginning around 3102 BCE.
+                    </p>
+                </div>
+                
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a5c57528-188b-46ab-97b5-e9add5ffd303.png" alt="Ancient Hindu cosmological diagram showing the four yugas as descending steps" class="w-full rounded-lg shadow-lg border border-yellow-500/20" />
+                    
+                    <div class="mt-6 bg-black/40 p-4 rounded-lg border border-yellow-600/30">
+                        <h3 class="font-bold text-yellow-400 mb-2">Four Yugas Comparison</h3>
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-yellow-600/30">
+                                    <th class="text-left py-2">Yuga</th>
+                                    <th class="text-right py-2">Duration</th>
+                                    <th class="text-right py-2">Virtue</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-yellow-600/20">
+                                    <td class="py-2">Satya Yuga</td>
+                                    <td class="text-right py-2">1,728,000 years</td>
+                                    <td class="text-right py-2">100%</td>
+                                </tr>
+                                <tr class="border-b border-yellow-600/20">
+                                    <td class="py-2">Treta Yuga</td>
+                                    <td class="text-right py-2">1,296,000 years</td>
+                                    <td class="text-right py-2">75%</td>
+                                </tr>
+                                <tr class="border-b border-yellow-600/20">
+                                    <td class="py-2">Dwapara Yuga</td>
+                                    <td class="text-right py-2">864,000 years</td>
+                                    <td class="text-right py-2">50%</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 text-red-400 font-bold">Kali Yuga</td>
+                                    <td class="text-right py-2 text-red-400 font-bold">432,000 years</td>
+                                    <td class="text-right py-2 text-red-400 font-bold">25%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Kali Yuga Evidence -->
+        <section id="evidence" class="mb-24">
+            <h2 class="text-4xl font-bold mb-8 pb-4 border-b border-yellow-600/50 flex items-center">
+                <span class="sanskrit mr-4">साक्ष्यम्</span>
+                <span>Modern Evidence of Kali Yuga</span>
+            </h2>
+            
+            <div class="relative h-[600px] overflow-hidden rounded-xl border-2 border-yellow-500/30">
+                <div class="absolute inset-0 bg-black/20"></div>
+                <div class="relative h-full w-full">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <h3 class="text-4xl md:text-6xl font-bold text-center text-white drop-shadow-lg">
+                            Kali Yuga Evidences Around Us
+                        </h3>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-8">
+                        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="bg-black/50 p-4 rounded-lg backdrop-blur-sm">
+                                <div class="text-4xl text-red-400 mb-2">↑</div>
+                                <p class="text-sm">Crime rates increasing globally</p>
+                            </div>
+                            <div class="bg-black/50 p-4 rounded-lg backdrop-blur-sm">
+                                <div class="text-4xl text-yellow-400 mb-2">↓</div>
+                                <p class="text-sm">Spiritual values declining</p>
+                            </div>
+                            <div class="bg-black/50 p-4 rounded-lg backdrop-blur-sm">
+                                <div class="text-4xl text-purple-400 mb-2">⚖️</div>
+                                <p class="text-sm">Falsehood replacing truth</p>
+                            </div>
+                            <div class="bg-black/50 p-4 rounded-lg backdrop-blur-sm">
+                                <div class="text-4xl text-blue-400 mb-2">🌍</div>
+                                <p class="text-sm">Environmental degradation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+<!-- Characteristics -->
+        <section id="characteristics" class="mb-24 scroll-mt-20">
+            <h2 class="text-4xl font-bold mb-8 pb-4 border-b border-yellow-600/50 flex items-center">
+                <span class="sanskrit mr-4">लक्षणानि</span>
+                <span>64 Characteristics of Kali Yuga</span>
+            </h2>
+            <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Website with Background Audio</title>
+</head>
+<body>
+
+
+<!-- Background Audio (will start after unlock) -->
+<audio id="bg-music" loop>
+  <source src="kalkibgm.mp3" type="audio/mp3">
+  Your browser does not support the audio element.
+</audio>
+
+<script>
+  const audio = document.getElementById("bg-music");
+  let userInteracted = false;
+
+  // Ensure user interaction triggers audio play (for autoplay policies)
+  document.addEventListener("click", () => {
+    if (!userInteracted) {
+      userInteracted = true;
+      audio.play().catch(err => {
+        console.log("Audio still blocked:", err);
+      });
+    }
+  }, { once: true });
+
+  // Function to play music after unlock
+  function playBackgroundMusic() {
+    if (userInteracted) {
+      audio.play().catch(err => {
+        console.log("Audio play failed after unlock:", err);
+      });
+    } else {
+      console.log("Waiting for first user interaction to play BGM");
+    }
+  }
+
+  // Unlock function
+  function unlockSite() {
+    const lockScreen = document.getElementById("lockScreen");
+    lockScreen.style.transition = "opacity 1s ease";
+    lockScreen.style.opacity = 0;
+
+    setTimeout(() => {
+      lockScreen.style.display = "none";
+
+      // Start background music after unlock
+      playBackgroundMusic();
+    }, 1000);
+  }
+</script>
+
+
+<!-- Satya Yuga Countdown Box -->
+<div id="yuga-countdown" style="
+  margin:40px auto;
+  text-align:center;
+  background:#1a1a1a;
+  color:#fff;
+  padding:20px 30px;
+  border-radius:15px;
+  border:1px solid gold;
+  box-shadow:0 0 15px rgba(255,215,0,0.3);
+  max-width:500px;
+  font-family:sans-serif;
+  animation: glow 3s infinite alternate;">
+  
+  <h2 style="margin:0; font-size:22px; color:gold;">⏳ Time Left for Satya Yuga</h2>
+  <p id="countdown-text" style="font-size:20px; margin-top:15px;">Loading...</p>
+</div>
+
+<script>
+function updateCountdown() {
+  const totalYears = 432000;   // Kali Yuga duration
+  const startYear = -3102;     // 3102 BCE
+  const currentYear = new Date().getFullYear();
+
+  // Elapsed years till now
+  const elapsedYears = currentYear - startYear;
+
+  // Remaining years
+  let remainingYears = totalYears - elapsedYears;
+
+  // Get today's fraction of the year
+  const now = new Date();
+  const startOfYear = new Date(currentYear, 0, 1);
+  const yearProgress = (now - startOfYear) / (1000 * 60 * 60 * 24 * 365.25);
+
+  // Remaining years including fraction
+  let exactRemaining = remainingYears - yearProgress;
+
+  if (exactRemaining <= 0) {
+    document.getElementById("countdown-text").innerHTML = "🌅 Satya Yuga has begun!";
+    return;
+  }
+
+  // Convert to total seconds left
+  let totalSeconds = exactRemaining * 365.25 * 24 * 60 * 60;
+
+  let years = Math.floor(totalSeconds / (365.25 * 24 * 60 * 60));
+  totalSeconds %= Math.floor(365.25 * 24 * 60 * 60);
+
+  let days = Math.floor(totalSeconds / (24 * 60 * 60));
+  totalSeconds %= 24 * 60 * 60;
+
+  let hours = Math.floor(totalSeconds / 3600);
+  totalSeconds %= 3600;
+
+  let minutes = Math.floor(totalSeconds / 60);
+  let seconds = Math.floor(totalSeconds % 60);
+
+  document.getElementById("countdown-text").innerHTML =
+    `<b>${years.toLocaleString()}</b> years 
+     <b>${days}</b> days 
+     <b>${hours}</b> hrs 
+     <b>${minutes}</b> mins 
+     <b>${seconds}</b> secs`;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+<style>
+@keyframes glow {
+  from { box-shadow:0 0 5px rgba(255,215,0,0.2); }
+  to   { box-shadow:0 0 20px rgba(255,215,0,0.6); }
+}
+</style>
+
+
+            <div class="grid md:grid-cols-2 gap-6 mb-12">
+                <div class="bg-gradient-to-br from-black/40 to-red-900/20 p-6 rounded-lg border border-yellow-600/30">
+                    <h3 class="text-2xl font-bold mb-4 text-red-400">Social Decay</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-yellow-400 mr-2">✓</span>
+                            <span>Wealth alone will be the source of respect and nobility</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-yellow-400 mr-2">✓</span>
+                            <span>Falsehood will be the means of livelihood</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-yellow-400 mr-2">✓</span>
+                            <span>Ability to bare arms will determine justice</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-yellow-400 mr-2">✓</span>
+                            <span>Teachers will exploit students and students will abandon teachers</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-yellow-400 mr-2">✓</span>
+                            <span>Men will abandon their parents and elderly</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gradient-to-br from-black/40 to-red-900/20 p-6 rounded-lg border border-yellow-600/30">
+                    <h3 class="text-2xl font-bold mb-4 text-red-400">Spiritual Corruption</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-yellow-400 mr-2">✓</span>
+                            <span>Sacred rituals will be performed for material benefits</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-yellow-400 mr-2">✓</span>
+                            <span>False gurus will deceive people</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-yellow-400 mr-2">✓</span>
+                            <span>People will think they're wise by reading superficial texts</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-yellow-400 mr-2">✓</span>
+                            <span>Charity will be given with expectation of reward</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-yellow-400 mr-2">✓</span>
+                            <span>Sacred hymns will be recited mechanically without understanding</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button id="showMoreCharacteristics" class="bg-yellow-600 hover:bg-yellow-700 text-black font-bold py-2 px-6 rounded-full transition-all">
+                    Show All 64 Characteristics
+                </button>
+            </div>
+            
+            <div id="allCharacteristics" class="hidden mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- JavaScript will populate all 64 items here -->
+            </div>
+        </section>
+        <!-- Sudarshan Chakra -->
+<img src="wmremove-transformed (2)-fotor-bg-remover-2025081619829.png" 
+     id="wandering-chakra" 
+     style="
+       position:fixed;
+       top:50px; 
+       left:50px;
+       width:60px; 
+       height:60px; 
+       z-index:9999;
+       pointer-events:none;
+       opacity:1;
+       transition: top 2s ease-in-out, left 2s ease-in-out;
+     ">
+
+<script>
+window.addEventListener("load", () => {
+  const chakra = document.getElementById("wandering-chakra");
+  let duration = 30000; // 30 seconds
+  let interval = 2000;  // move every 2s
+
+  const moveChakra = () => {
+    const x = Math.random() * (window.innerWidth - 80);
+    const y = Math.random() * (window.innerHeight - 80);
+
+    chakra.style.left = `${x}px`;
+    chakra.style.top = `${y}px`;
+  };
+
+  // Start wandering
+  const wanderInterval = setInterval(moveChakra, interval);
+
+  // Stop after 30s
+  setTimeout(() => {
+    clearInterval(wanderInterval);
+    chakra.style.transition = "opacity 2s";
+    chakra.style.opacity = "0"; // fade out
+    setTimeout(() => chakra.remove(), 2000);
+  }, duration);
+});
+</script>
+        
+        <!-- Sacred Shlokas -->
+        <section id="shlokas" class="mb-24 scroll-mt-20">
+            <h2 class="text-4xl font-bold mb-8 pb-4 border-b border-yellow-600/50 flex items-center">
+                <span class="sanskrit mr-4">श्लोकाः</span>
+                <span>Sacred Shlokas from Kalki Purana</span>
+            </h2>
+            
+            <div class="space-y-12">
+                <div class="bg-black/40 p-6 rounded-lg border border-yellow-600/30 hover:border-yellow-400/50 transition-all">
+                    <p class="sanskrit text-xl mb-4 leading-relaxed hover:tracking-wider transition-all duration-300 hover:text-yellow-300 cursor-pointer">
+                        कलौ कलियुगे घोरे जन्म लप्स्यन्ति जन्तवः।<br>
+                        दुःखभागिनो धर्महीना नरकायोपकल्पिताः॥
+                    </p>
+                    <p class="text-gray-300 italic mb-2">
+                        "In the fearful age of Kali, the living entities will be wretched, always full of anxiety, irreligious, and prepared to fall into hellish conditions."<br>
+                        — Kalki Purana 1.2.4
+                    </p>
+                    <div class="mt-4 pt-4 border-t border-yellow-600/20">
+                        <p class="text-sm text-yellow-400">Context:</p>
+                        <p>This verse describes the fundamental nature of souls born in Kali Yuga, highlighting their predisposition toward suffering due to detachment from dharma.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-black/40 p-6 rounded-lg border border-yellow-600/30 hover:border-yellow-400/50 transition-all">
+                    <p class="sanskrit text-xl mb-4 leading-relaxed">
+                        म्लेच्छाः प्रभविष्यन्ति तत्र तत्र युगक्षये।<br>
+                        धर्मान्धकारविष्टेषु प्रजासु कृतमन्युभिः॥
+                    </p>
+                    <p class="text-gray-300 italic mb-2">
+                        "At the end of the Yuga, barbarians and outcastes will rise to power everywhere, while pious people take shelter in forests, being tortured by those overcome by the darkness of irreligion."<br>
+                        — Kalki Purana 1.7.9
+                    </p>
+                    <div class="mt-4 pt-4 border-t border-yellow-600/20">
+                        <p class="text-sm text-yellow-400">Analysis:</p>
+                        <p>This prophecy foretells the inversion of social order where those disconnected from spiritual wisdom wield power over the righteous.</p>
+                    </div>
+                </div>
+                
+                <!-- Additional shlokas would continue here -->
+                
+                <div class="text-center mt-8">
+                    <button id="showMoreShlokas" class="bg-transparent border border-yellow-600 text-yellow-400 hover:bg-yellow-600/20 font-bold py-2 px-6 rounded-full transition-all relative z-10">
+                        Load More Shlokas
+                    
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Interactive Timeline -->
+        <section id="prophecies" class="mb-24 scroll-mt-20">
+            <h2 class="text-4xl font-bold mb-8 pb-4 border-b border-yellow-600/50">
+                Kali Yuga Timeline & Prophecies
+            </h2>
+            
+            <div class="relative max-w-3xl mx-auto">
+                <!-- Timeline -->
+                <div class="space-y-12 relative pl-8 mt-8">
+                    <!-- Timeline Item -->
+                    <div class="timeline-item relative pl-8">
+                        <div class="absolute -left-1 top-0 h-4 w-4 rounded-full bg-yellow-500 border-2 border-yellow-300"></div>
+                        <h3 class="text-2xl font-bold mb-2 text-yellow-400">3102 BCE - Kali Yuga Begins</h3>
+                        <div class="bg-black/30 p-4 rounded-lg border border-yellow-600/30">
+                            <p>Traditional Hindu date marking the start of Kali Yuga after Krishna's departure from Earth. The Kali epoch begins at midnight between February 17-18, 3102 BCE.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline Item -->
+                    <div class="timeline-item relative pl-8">
+                        <div class="absolute -left-1 top-0 h-4 w-4 rounded-full bg-yellow-500 border-2 border-yellow-300"></div>
+                        <h3 class="text-2xl font-bold mb-2 text-yellow-400">~1900 CE - Peak Phase</h3>
+                        <div class="bg-black/30 p-4 rounded-lg border border-yellow-600/30">
+                            <p>Start of the most intense period where truth is completely disregarded and human values reach their lowest point according to the 5,000 year cycle theory.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline Item -->
+                    <div class="timeline-item relative pl-8">
+                        <div class="absolute -left-1 top-0 h-4 w-4 rounded-full bg-yellow-500 border-2 border-yellow-300"></div>
+                        <h3 class="text-2xl font-bold mb-2 text-yellow-400">Future - Kalki's Advent</h3>
+                        <div class="bg-black/30 p-4 rounded-lg border border-yellow-600/30">
+                            <p>Predicted appearance of Lord Kalki, the final avatar of Vishnu, who will destroy the wicked and initiate the new Satya Yuga cycle.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Prophetic Events Visualization -->
+                <div class="mt-16">
+                    <h3 class="text-2xl font-bold mb-6 border-b border-yellow-600/40 pb-2">Signs of the Times</h3>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="bg-red-900/40 p-4 rounded-lg text-center">
+                            <div class="h-16 w-16 mx-auto mb-3 rounded-full bg-red-700/80 flex items-center justify-center text-2xl">🌍</div>
+                            <p>Climate Collapse</p>
+                        </div>
+                        <div class="bg-purple-900/40 p-4 rounded-lg text-center">
+                            <div class="h-16 w-16 mx-auto mb-3 rounded-full bg-purple-700/80 flex items-center justify-center text-2xl">🧠</div>
+                            <p>AI Supremacy</p>
+                        </div>
+                        <div class="bg-blue-900/40 p-4 rounded-lg text-center">
+                            <div class="h-16 w-16 mx-auto mb-3 rounded-full bg-blue-700/80 flex items-center justify-center text-2xl">⚔️</div>
+                            <p>Global Conflicts</p>
+                        </div>
+                        <div class="bg-green-900/40 p-4 rounded-lg text-center">
+                            <div class="h-16 w-16 mx-auto mb-3 rounded-full bg-green-700/80 flex items-center justify-center text-2xl">🧘</div>
+                            <p>False Spirituality</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer style="background: linear-gradient(45deg, #0f2027, #203a43, #2c5364); 
+               color: white; 
+               text-align: center; 
+               padding: 20px; 
+               font-size: 18px; 
+               animation: fadeInUp 2s ease-in-out;">
+    <p style="margin: 5px 0; font-weight: bold;">Created by Satya Prakash Yadav</p>
+    <p style="margin: 5px 0;">Email: <a href="mailto:satya.sp098@gmail.com" style="color: #ffd700;">satya.sp098@gmail.com</a></p>
+    <p style="margin: 5px 0;">Contact: <a href="tel:+916387738443" style="color: #ffd700;">6387738443</a></p>
+</footer>
+
+<style>
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+        <!-- Kalki Avatar Section -->
+        <section id="kalki" class="mb-24 scroll-mt-20">
+            <div class="bg-gradient-to-r from-black/70 via-red-900/30 to-black/70 p-8 md:p-12 rounded-xl border border-yellow-600/30">
+                <h2 class="text-4xl font-bold mb-6 text-center">
+                    <span class="sanskrit block text-3xl mb-2">कल्किः</span>
+                    The Kalki Avatar Prophecy
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/db609ac1-cabc-4e19-93a3-d04bd871e5b7.png" alt="Visionary depiction of Lord Kalki on white horse Devadatta holding blazing sword" class="w-full rounded-lg shadow-xl border-2 border-yellow-500/30" />
+                    </div>
+                    
+                    <div>
+                        <p class="text-lg mb-6">
+                            Kalki, the prophesied tenth and final incarnation of Lord Vishnu, will appear at the end of Kali Yuga to destroy evil and restore righteousness (Dharma), inaugurating the new Satya Yuga.
+                        </p>
+                        
+                        <div class="bg-black/50 p-6 rounded-lg mb-6 border-l-4 border-red-500">
+                            <p class="sanskrit text-xl mb-2">
+                                सम्भल ग्राममुख्यस्य ब्राह्मणस्य महात्मनः।<br>
+                                भवने विष्णुयशसः कल्किः प्रादुर्भविष्यति॥
+                            </p>
+                            <p class="text-gray-300 italic">
+                                "The Lord will appear as Kalki, the son of Vishnuyasha, in the village of Shambhala, as a fiery comet, for the annihilation of the wicked and the protection of the virtuous."<br>
+                                — Bhagavata Purana 12.2.18
+                            </p>
+                        </div>
+                        <section id="facts" style="padding:40px; text-align:center;">
+  <h2>📜 Facts About Yugas</h2>
+  <div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap; margin-top:20px;">
+    <div class="fact-card">
+      <div class="front">Kali Yuga</div>
+      <div class="back">Kali Yuga lasts 432,000 years, only ~1% has passed.</div>
+    </div>
+    <div class="fact-card">
+      <div class="front">Dwapara Yuga</div>
+      <div class="back">Dwapara Yuga lasts 864,000 years, twice as long as Kali Yuga.</div>
+    </div>
+    <div class="fact-card">
+      <div class="front">Treta Yuga</div>
+      <div class="back">Treta Yuga lasts 1,296,000 years, famous for Lord Rama’s era.</div>
+    </div>
+    <div class="fact-card">
+      <div class="front">Satya Yuga</div>
+      <div class="back">Satya Yuga lasts 1,728,000 years, called the Golden Age.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.fact-card {
+  width:180px; height:120px;
+  perspective:1000px;
+  cursor:pointer;
+}
+.fact-card div {
+  width:100%; height:100%;
+  position:absolute; backface-visibility:hidden;
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid gold; border-radius:12px;
+  padding:10px; font-weight:bold; font-family:sans-serif;
+  background:#222; color:#fff; transition:transform 0.8s;
+}
+.fact-card .front { transform:rotateY(0); }
+.fact-card .back { transform:rotateY(180deg); }
+.fact-card:hover .front { transform:rotateY(-180deg); }
+.fact-card:hover .back { transform:rotateY(0); }
+</style>
+                        <div class="space-y-4">
+                            <div class="flex">
+                                <div class="mr-4 text-yellow-400 font-bold">Mount:</div>
+                                <div>Devadatta (white horse)</div>
+                            </div>
+                            <div class="flex">
+                                <div class="mr-4 text-yellow-400 font-bold">Weapon:</div>
+                                <div>Nandaka (flaming sword)</div>
+                            </div>
+                            <div class="flex">
+                                <div class="mr-4 text-yellow-400 font-bold">Mission:</div>
+                                <div>Restore cosmic balance</div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+<!-- Floating Circular Google Login Button -->
+<div id="google-login-circle" onclick="login()" style="
+    position:fixed;
+    bottom:20px;
+    left:20px;
+    width:50px;
+    height:50px;
+    background:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    box-shadow:0 4px 15px rgba(0,0,0,0.3);
+    transition:0.3s;
+    z-index:99999;">
+  <img src="google-logo.png" style="width:28px; height:28px;">
+</div>
+
+<style>
+  #google-login-circle:hover {
+    transform: scale(1.1);
+    box-shadow:0 6px 20px rgba(0,0,0,0.4);
+  }
+</style>
+<!-- 🌟 Kali Yuga Calculator - Single Interface -->
+<section id="kaliyuga-calculator" style="padding:50px; background:#111; color:white; font-family:Arial, sans-serif; border-radius:10px; box-shadow:0 0 20px rgba(255,215,0,0.3); max-width:800px; margin:auto;">
+  <h2 style="text-align:center; color:gold; font-size:2rem; animation:fadeInDown 1s;">📜 Kali Yuga Calculator</h2>
+  <p style="text-align:center; color:#ccc; animation:fadeIn 1.5s;">Enter values • 1 Credit per Use</p>
+  
+  <!-- Google Login -->
+  <div style="text-align:center; margin-bottom:30px; animation:fadeIn 2s;">
+    <button onclick="login()" style="background:gold; color:black; padding:10px 20px; border:none; border-radius:6px; font-size:18px; cursor:pointer; transition:0.3s;">
+      🔑 Login with Google
+    </button>
+  </div>
+  
+
+  <div style="display:grid; gap:20px;">
+    
+    <!-- Global Progress -->
+    <div style="background:#1a1a1a; padding:20px; border-radius:8px; animation:fadeInUp 1s; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <label style="flex:1; color:gold;">🌍 Current Year:</label>
+      <input id="yearGlobal" type="number" placeholder="e.g. 2025" style="padding:8px; flex:1; border:none; border-radius:5px; color:white; background:#333;">
+      <button onclick="calculateGlobal()" class="calc-btn">Calculate</button>
+      <span id="resultGlobal" style="color:lightgreen; flex:2;"></span>
+    </div>
+
+    <!-- Years Remaining -->
+    <div style="background:#1a1a1a; padding:20px; border-radius:8px; animation:fadeInUp 1.2s; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <label style="flex:1; color:gold;">⏳ Current Year:</label>
+      <input id="yearRemaining" type="number" placeholder="e.g. 2025" style="padding:8px; flex:1; border:none; border-radius:5px; color:white; background:#333;">
+      <button onclick="calculateRemaining()" class="calc-btn">Calculate</button>
+      <span id="resultRemaining" style="color:lightgreen; flex:2;"></span>
+    </div>
+
+    <!-- Birth Year Check -->
+    <div style="background:#1a1a1a; padding:20px; border-radius:8px; animation:fadeInUp 1.4s; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <label style="flex:1; color:gold;">🎂 Birth Year:</label>
+      <input id="birthYear" type="number" placeholder="e.g. 2000" style="padding:8px; flex:1; border:none; border-radius:5px; color:white; background:#333;">
+      <button onclick="calculateBirth()" class="calc-btn">Check</button>
+      <span id="resultBirth" style="color:lightgreen; flex:2;"></span>
+    </div>
+
+  </div>
+
+  <!-- Credit Info (Compact Floating at Top-Right) -->
+<div id="credit-info" style="
+    position:fixed; 
+    top:12px; 
+    right:12px; 
+    background:#222; 
+    padding:6px 12px; 
+    border-radius:20px;   /* more round */
+    font-size:13px;       /* smaller text */
+    border:1px solid gold; 
+    z-index:9999; 
+    box-shadow:0 3px 8px rgba(0,0,0,0.3);">
+  Credits: <span id="credit-count">0</span>
+</div>
+  <!-- Payment Modal -->
+  <div id="buy-credit-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); justify-content:center; align-items:center; z-index:1000;">
+    <div style="background:#222; padding:20px; border-radius:10px; text-align:center; max-width:90%;">
+      <h2 style="color:gold;">❌ No Credits Left</h2>
+      <p>Pay via UPI to get more credits:</p>
+      <h3 style="color:gold;">devipramila828@okhdfcbank</h3>
+      <p>Contact after payment: <strong>6387738443</strong></p>
+      <button onclick="closeModal()" style="background:gold; padding:8px 16px; border:none; cursor:pointer; border-radius:5px;">Close</button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .calc-btn {
+    background:gold; 
+    color:black; 
+    padding:8px 15px; 
+    border:none; 
+    border-radius:6px; 
+    font-size:16px; 
+    cursor:pointer; 
+    transition:0.3s;
+  }
+  .calc-btn:hover { background:orange; }
+  input::placeholder { color: #aaa; } /* Light placeholder text */
+  @keyframes fadeInUp { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+  @keyframes fadeInDown { from{opacity:0; transform:translateY(-20px);} to{opacity:1; transform:translateY(0);} }
+  @keyframes pulse { 0%{box-shadow:0 0 5px gold;} 50%{box-shadow:0 0 15px gold;} 100%{box-shadow:0 0 5px gold;} }
+</style>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getAuth, signInWithPopup, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyB0Y4hBYXjPArjNtyeheKp3V3kuGMgJPrA",
+    authDomain: "kaliyugacredits.firebaseapp.com",
+    projectId: "kaliyugacredits",
+    storageBucket: "kaliyugacredits.firebasestorage.app",
+    messagingSenderId: "305969833153",
+    appId: "1:305969833153:web:f8958ed18da73833002040"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let currentUser = null;
+  let credits = 0;
+
+  window.login = async function() {
+    const provider = new GoogleAuthProvider();
+    const result = await signInWithPopup(auth, provider);
+    currentUser = result.user;
+
+    const userRef = doc(db, "users", currentUser.uid);
+    const snap = await getDoc(userRef);
+
+    if (!snap.exists()) {
+      await setDoc(userRef, { email: currentUser.email, credits: 2 });
+      credits = 2;
+    } else {
+      credits = snap.data().credits;
+    }
+    updateCreditDisplay();
+    alert(`Logged in as ${currentUser.email}`);
+  }
+
+  function updateCreditDisplay() {
+    document.getElementById("credit-count").innerText = credits;
+  }
+
+  async function useCredit() {
+    if (!currentUser) {
+      alert("Please log in first!");
+      return false;
+    }
+    if (credits > 0) {
+      credits -= 1;
+      await updateDoc(doc(db, "users", currentUser.uid), { credits });
+      updateCreditDisplay();
+      return true;
+    } else {
+      document.getElementById("buy-credit-modal").style.display = "flex";
+      return false;
+    }
+  }
+
+  window.calculateGlobal = async function() {
+    if (!(await useCredit())) return;
+    const year = parseInt(document.getElementById("yearGlobal").value);
+    if (!year || year < 1) { alert("Enter a valid year"); return; }
+    const passedYears = year + 3101;
+    const percent = ((passedYears / 432000) * 100).toFixed(6);
+    document.getElementById("resultGlobal").innerHTML = `${percent}% complete`;
+  }
+
+  window.calculateRemaining = async function() {
+    if (!(await useCredit())) return;
+    const year = parseInt(document.getElementById("yearRemaining").value);
+    if (!year || year < 1) { alert("Enter a valid year"); return; }
+    const passedYears = year + 3101;
+    const remaining = 432000 - passedYears;
+    document.getElementById("resultRemaining").innerHTML = `${remaining} years left`;
+  }
+
+  window.calculateBirth = async function() {
+    if (!(await useCredit())) return;
+    const birth = parseInt(document.getElementById("birthYear").value);
+    if (!birth || birth < 1) { alert("Enter a valid year"); return; }
+    const kaliYear = birth + 3101;
+    document.getElementById("resultBirth").innerHTML = `Kali Yuga Year ${kaliYear}`;
+  }
+
+  window.closeModal = function() {
+    document.getElementById("buy-credit-modal").style.display = "none";
+  }
+  
+</script>
+<!-- ...existing code... -->
+<footer class="bg-black/80 border-t border-yellow-600/30 py-8 mt-12">
+    <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="text-xl font-bold mb-4 text-yellow-400">Kali Yuga Wisdom</h3>
+                <p class="text-gray-400">
+                    "In Kali Yuga, wealth alone will be considered the sign of a man's good birth, proper behavior, and fine qualities."
+                </p>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4 text-yellow-400">Scriptural Sources</h3>
+                <ul class="space-y-2 text-gray-400">
+                    <li>Bhagavata Purana</li>
+                    <li>Vishnu Purana</li>
+                    <li>Kalki Purana</li>
+                    <li>Mahabharata</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4 text-yellow-400">Darkness & Light</h3>
+                <p class="text-gray-400">
+                    Even in the darkest nights of Kali Yuga, the chanting of divine names provides illumination.
+                </p>
+            </div>
+        </div>
+        <!-- Donate Us Tab -->
+        <div class="mt-10 flex flex-col items-center">
+            <button id="donateBtn" class="bg-yellow-600 hover:bg-yellow-700 text-black font-bold py-2 px-6 rounded-full transition-all mb-3">
+                Donate Us
+            </button>
+            <p class="text-gray-400 text-sm max-w-xl text-center mb-2">
+                Donate us and help us to build this website and keep our Gods and Puranas alive for the world. Your support helps us preserve and spread the eternal wisdom of Sanatana Dharma.
+            </p>
+            <div id="upiBox" class="hidden mt-2">
+                <div class="bg-black/90 border border-yellow-600/50 rounded-lg px-6 py-4 text-yellow-400 text-lg font-mono shadow-lg flex items-center justify-center">
+                    UPI ID: <span id="upiId" class="ml-2">devipramila828@okhdfcbank</span>
+                    <button id="copyUpiBtn" class="ml-4 bg-yellow-600 hover:bg-yellow-700 text-black px-3 py-1 rounded transition-all text-sm">Copy</button>
+                </div>
+            </div>
+        </div>
+        <div class="mt-8 pt-8 border-t border-yellow-600/20 text-center text-gray-500 text-sm">
+            <p>यथा दीपो निवातस्थो नेङ्गते सोपमा स्मृता।<br>
+            योगिनो यतचित्तस्य युञ्जतो योगमात्मनः॥</p>
+            <p class="mt-2">"As a lamp in a windless place does not waver, so the yogi whose mind is controlled remains always steady in meditation on the Supreme." — Bhagavad Gita 6.19</p>
+        </div>
+        <section id="wheel" style="text-align:center; padding:40px;">
+  <h2>🕉️ Wheel of Time</h2>
+  <div id="chakra"></div>
+</section>
+<!-- ===================== -->
+<!-- Kalki vs Kali Battle -->
+<!-- ===================== -->
+<section id="kalki-battle" style="padding:50px 0; text-align:center;">
+  <h2 style="color:gold; margin-bottom:20px;">⚔️ Kalki vs Kali – Final Stand</h2>
+  
+  <div id="battle-box" style="
+      width:min(850px,95vw);
+      aspect-ratio:16/9;
+      margin:auto;
+      position:relative;
+      border:2px solid gold;
+      border-radius:15px;
+      overflow:hidden;
+      background:black;
+      box-shadow:0 0 20px rgba(255,215,0,0.5);
+  ">
+    <!-- Initial Standoff video -->
+    <video id="standoff" muted autoplay loop playsinline preload="auto"
+      style="width:100%;height:100%;object-fit:cover;display:block;">
+      <source src="standoff.mp4" type="video/mp4">
+    </video>
+
+    <!-- Finisher video -->
+    <video id="finish" muted playsinline preload="auto"
+      style="width:100%;height:100%;object-fit:cover;display:none;">
+      <source src="finish.mp4" type="video/mp4">
+    </video>
+
+    <!-- Kill Button -->
+    <button id="killBtn" style="
+        position:absolute;
+        bottom:15px;
+        left:50%;
+        transform:translateX(-50%);
+        background:linear-gradient(145deg, gold, orange);
+        color:black;
+        font-weight:bold;
+        border:none;
+        padding:10px 20px;
+        border-radius:50px;
+        cursor:pointer;
+        z-index:10;
+        font-size:16px;
+        box-shadow:0 0 10px rgba(255,215,0,0.6);
+        transition:transform 0.2s ease;
+    ">⚔️ Kill Kali</button>
+
+    <!-- Description -->
+    <div id="battle-desc" style="
+        position:absolute;
+        bottom:10%;
+        left:50%;
+        transform:translateX(-50%);
+        color:#ffd700;
+        font-size:18px;
+        max-width:90%;
+        text-shadow:0 0 10px black;
+        opacity:0;
+        transition:opacity 2s ease;
+    ">
+      ⚡ <b>The Final Stand</b><br>
+      Kalki raises his divine sword and strikes down Kali. 
+      Kali falls to his knees, and Dharma triumphs over Adharma.
+    </div>
+  </div>
+</section>
+
+<script>
+const standoff = document.getElementById("standoff");
+const finish = document.getElementById("finish");
+const killBtn = document.getElementById("killBtn");
+const desc = document.getElementById("battle-desc");
+
+killBtn.addEventListener("click", () => {
+  killBtn.style.display = "none";    // hide button
+  standoff.style.display = "none";  // hide first video
+  finish.style.display = "block";   // show second video
+  finish.currentTime = 0;
+  finish.play();
+});
+
+finish.addEventListener("ended", () => {
+  desc.style.opacity = 1; // show description at end
+});
+</script>
+
+<style>
+#chakra {
+  margin:auto;
+  width:150px; height:150px;
+  border:8px solid gold;
+  border-radius:50%;
+  border-top:8px solid transparent;
+  border-right:8px solid transparent;
+  animation:spin 10s linear infinite;
+}
+@keyframes spin {
+  0% { transform:rotate(0deg); }
+  100% { transform:rotate(360deg); }
+}
+</style>
+
+        <!-- Credits Section -->
+        <div class="mt-8 pt-4 border-t border-yellow-600/20 text-center text-gray-400 text-sm">
+            <h3 class="text-lg font-bold text-yellow-400 mb-2">Credits</h3>
+            <ul class="space-y-1">
+                <li>Design & Concept: Satya Prakash Yadav (<a href="mailto:satya.sp098@mail.com" class="text-yellow-400 hover:underline">satya.sp098@mail.com</a>)</li>
+                <li>Illustrations: <a href="https://www.midjourney.com/" class="text-yellow-400 hover:underline" target="_blank">Midjourney AI</a></li>
+                <li>Background Particles: <a href="https://vincentgarreau.com/particles.js/" class="text-yellow-400 hover:underline" target="_blank">particles.js</a></li>
+                <li>Animations: <a href="https://greensock.com/gsap/" class="text-yellow-400 hover:underline" target="_blank">GSAP</a></li>
+                <li>Framework: <a href="https://tailwindcss.com/" class="text-yellow-400 hover:underline" target="_blank">Tailwind CSS</a></li>
+                <li>Fonts: <a href="https://fonts.google.com/" class="text-yellow-400 hover:underline" target="_blank">Google Fonts</a></li>
+                <li>Scriptural References: Bhagavata Purana, Vishnu Purana, Kalki Purana, Mahabharata</li>
+                <li>Music: "Theme of Kalki" by [Composer Name, if known]</li>
+            </ul>
+        </div>
+    </div>
+</footer>
+<script>
+    // ...existing JS code...
+
+    // Donate Us Tab Logic
+    document.addEventListener('DOMContentLoaded', function() {
+        // ...existing code...
+
+        // Donate Us Tab
+        const donateBtn = document.getElementById('donateBtn');
+        const upiBox = document.getElementById('upiBox');
+        const copyUpiBtn = document.getElementById('copyUpiBtn');
+        const upiId = document.getElementById('upiId').textContent;
+
+        donateBtn.addEventListener('click', function() {
+            upiBox.classList.toggle('hidden');
+        });
+
+        copyUpiBtn.addEventListener('click', function() {
+            navigator.clipboard.writeText(upiId);
+            copyUpiBtn.textContent = "Copied!";
+            setTimeout(() => {
+                copyUpiBtn.textContent = "Copy";
+            }, 1500);
+        });
+    });
+
+    // ...existing JS code...
+</script>
+<!-- ...existing
+ 
+<!-- Chiranjeevis Main Content -->
+<section id="chiranjeevis" class="py-16 bg-gradient-to-b from-black to-red-900/10">
+    <div class="container mx-auto px-4">
+        <h2 class="text-4xl font-bold mb-8 pb-4 border-b border-yellow-600/50 text-center">
+            The Eternal Chiranjeevis
+        </h2>
+        
+        <div class="max-w-4xl mx-auto mb-12">
+            <p class="text-lg mb-6">
+                In Hindu tradition, the Chiranjeevis are seven immortal beings who will witness...
+            </p>
+
+            <!-- Detailed Chiranjeevi Sections -->
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <!-- Ashwatthama -->
+                <div class="bg-black/40 p-6 rounded-xl border-l-4 border-yellow-500 hover:bg-black/50 transition-all">
+                    <h3 class="text-3xl font-bold mb-4 text-yellow-400">Ashwatthama</h3>
+                    <p class="mb-4">Son of Dronacharya who was cursed with immortality for his role in the Kurukshetra war...</p>
+                    <p class="text-gray-300">[200+ word detailed description here]</p>
+                </div>
+                
+                <!-- [Other 6 Chiranjeevis sections would follow similarly] -->
+            </div>
+            
+            <div class="space-y-6">
+                <h3 class="text-2xl font-bold mb-4 text-yellow-400">Their Role in Kali Yuga</h3>
+                <p>Content continues here to reach ~1000 words...</p>
+            </div>
+        </div>
+
+        <div class="flex justify-center mt-12">
+            <a href="index.html" class="bg-yellow-600 hover:bg-yellow-700 text-black font-bold py-2 px-6 rounded-lg transition-all">
+                Back to Kali Yuga Overview
+            </a>
+        </div>
+    </div>
+</section>
+
+
+
+
+<!-- Add navigation back to main page -->
+<div class="flex justify-center mt-12">
+    <a href="index.html" class="bg-yellow-600 hover:bg-yellow-700 text-black font-bold py-2 px-6 rounded-lg transition-all">
+        Back to Kali Yuga Overview
+    </a>
+</div>
+
+   <!-- Floating Compact Kali Yuga Progress Widget -->
+<div class="progress-box floating">
+  <div>
+    <h3 id="elapsedYears">5,123</h3>
+    <p>Kali Yuga</p>
+  </div>
+  <div>
+    <h3 id="progressPercent">1.19%</h3>
+    <p>Progress</p>
+  </div>
+</div>
+
+
+<style>
+.progress-box.floating {
+  position: fixed;
+  bottom: 20px;   /* stick to bottom */
+  right: 20px;    /* stick to right (change to left if you want) */
+  border: 1px solid gold;
+  border-radius: 18px;
+  padding: 6px 12px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #111;
+  color: #fff;
+  font-family: sans-serif;
+  width: 150px;         /* smaller width */
+  z-index: 9999;        /* stays on top */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.progress-box.floating h3 {
+  font-size: 14px;      /* smaller numbers */
+  font-weight: bold;
+  margin: 0;
+}
+
+.progress-box.floating p {
+  font-size: 10px;      /* smaller labels */
+  margin: 0;
+}
+</style>
+
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Locked Site</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self'; connect-src 'self';">
+<style>
+body { margin:0; background:#000; color:#fff; font-family:system-ui, Segoe UI, Roboto, Arial; }
+#lockScreen { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.92); z-index:9999; transition: opacity 0.8s ease; }
+.lock-card { width:min(92vw,500px); background:#111; border:2px solid gold; border-radius:14px; padding:30px; text-align:center; box-shadow:0 0 24px rgba(255,215,0,.35); transition: transform 0.6s ease, box-shadow 0.6s ease; }
+.title { font-size:22px; margin:0 0 6px; }
+.hint { opacity:.85; margin:0 0 12px; }
+#chosenMantra { color:gold; margin:10px 0 14px; }
+.btn { display:inline-block; margin:6px 6px 0; padding:10px 16px; border:none; border-radius:10px; font-weight:600; cursor:pointer; }
+#speakBtn { background:gold; color:#141414; }
+#helpBtn { background:#444; color:#fff; }
+#status { margin-top:12px; min-height:22px; color:#aaa; }
+#matchBarContainer { width:100%; height:12px; background:#333; border-radius:6px; margin-top:10px; overflow:hidden; }
+#matchBar { height:100%; width:0%; background:lime; transition:width 0.3s; }
+
+/* Flash animations */
+.flash-red { animation: flashRed .45s; }
+.flash-green { animation: flashGreen 1s; }
+@keyframes flashRed { 0%,100%{ box-shadow:0 0 0 rgba(255,0,0,0); } 50%{ box-shadow:0 0 24px rgba(255,0,0,.6); } }
+@keyframes flashGreen { 0%{ box-shadow:0 0 0 rgba(0,255,120,0); transform:scale(1); } 
+                        50%{ box-shadow:0 0 40px rgba(0,255,120,.8); transform:scale(1.05); } 
+                        100%{ box-shadow:0 0 0 rgba(0,255,120,0); transform:scale(1); } }
+</style>
+</head>
+<body>
+
+<div id="lockScreen" aria-modal="true" role="dialog">
+  <div class="lock-card" id="lockCard">
+    <h2 class="title">🔒 This Website is Locked</h2>
+    <p class="hint">Speak the following mantra to unlock:</p>
+    <h3 id="chosenMantra"></h3>
+    <button id="speakBtn" class="btn" type="button">🎤 Speak Mantra</button>
+    <button id="helpBtn" class="btn" type="button">🔔 Help (Hear Mantra)</button>
+    <div id="status"></div>
+    <div id="matchBarContainer"><div id="matchBar"></div></div>
+    <small style="display:block;opacity:.65;margin-top:10px">
+      Tip: Use Chrome/Edge with mic permission. Auto-unlocks after 3 failed tries.
+    </small>
+  </div>
+</div>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const MANTRAS = [
+    { dev: "ॐ नमो भगवते वासुदेवाय नमः", rome: "om namo bhagavate vasudevaya" },
+    { dev: "कृष्णाय वासुदेवाय हरये परमात्मने", rome: "krishnaya vasudevaya haraye paramatmane" }
+  ];
+
+  const lockScreen = document.getElementById("lockScreen");
+  const lockCard = document.getElementById("lockCard");
+  const speakBtn = document.getElementById("speakBtn");
+  const helpBtn = document.getElementById("helpBtn");
+  const statusEl = document.getElementById("status");
+  const mantraEl = document.getElementById("chosenMantra");
+  const matchBar = document.getElementById("matchBar");
+  const bgm = document.getElementById("bgm");
+
+  const chosen = MANTRAS[Math.floor(Math.random() * MANTRAS.length)];
+  mantraEl.textContent = `"${chosen.dev}"`;
+
+  let attempts = 0;
+
+  function setStatus(msg, color="#aaa") { statusEl.textContent = msg; statusEl.style.color = color; }
+  function flash(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+  function normalize(str){
+    return str.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}\s]/gu,"").replace(/\s+/g," ").trim();
+  }
+
+  function getMatchPercentage(spoken){
+    const spokenWords = normalize(spoken).split(" ");
+    const devWords = normalize(chosen.dev).split(" ");
+    const romeWords = normalize(chosen.rome).split(" ");
+    function countMatches(words1, words2){
+      let matches=0; words1.forEach(w=>{ if(words2.includes(w)) matches++; }); return matches;
+    }
+    const devMatch = countMatches(devWords, spokenWords)/devWords.length;
+    const romeMatch = countMatches(romeWords, spokenWords)/romeWords.length;
+    return Math.max(devMatch, romeMatch);
+  }
+
+  function unlockSite(){
+    setStatus("✅ Correct mantra! Unlocking...", "lightgreen");
+    flash(lockCard,"flash-green");
+    lockScreen.style.opacity = 0;
+    setTimeout(()=>{
+      lockScreen.style.display="none";
+      bgm.play().catch(()=>document.addEventListener("click", ()=>bgm.play(), {once:true}));
+    }, 900);
+  }
+
+  function failAttempt() {
+    attempts++;
+    if(attempts>=3){
+      setStatus("❌ Mantra not correct • Auto-unlocking...", "#ff6b6b");
+      setTimeout(unlockSite, 1200);
+    } else {
+      setStatus(`❌ Mantra not correct • Try again (${attempts}/3)`,"#ff6b6b");
+    }
+    flash(lockCard,"flash-red");
+  }
+
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  let recognition = null;
+  if(SR){
+    recognition = new SR();
+    recognition.lang="hi-IN";
+    recognition.interimResults=true;
+    recognition.maxAlternatives=1;
+
+    recognition.onstart = ()=>setStatus("🎙️ Listening... speak now","#ddd");
+
+    recognition.onresult = (ev)=>{
+      const said = ev.results[0][0].transcript || "";
+      const matchPercent = getMatchPercentage(said);
+      matchBar.style.width = Math.min(matchPercent*100,100) + "%";
+      if(matchPercent>=0.45) unlockSite(); // 45% threshold
+      else if(ev.results[0].isFinal) failAttempt();
+    };
+
+    recognition.onerror = ()=>failAttempt();
+  } else setStatus("⚠️ Speech recognition not supported. 3-click auto-unlock","#ffa94d");
+
+  speakBtn.addEventListener("click", ()=>{ if(recognition){ try{ recognition.start(); } catch(e){ failAttempt(); } } else failAttempt(); });
+
+  helpBtn.addEventListener("click", ()=>{
+    if("speechSynthesis" in window){
+      const msg=new SpeechSynthesisUtterance(chosen.dev); msg.lang="hi-IN"; window.speechSynthesis.speak(msg);
+      setStatus("🔊 Chanting mantra once...","#9ad"); helpBtn.disabled=true;
+    } else setStatus("⚠️ Text-to-speech not supported","#ffa94d");
+  });
+});
+</script>
+
+</body>
+</html>
+
+

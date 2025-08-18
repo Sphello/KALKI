@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chiranjivis of Sanatana Dharma - The Immortals of Kali Yuga</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0a0a0a;
+            color: #e2e8f0;
+            background-image: radial-gradient(circle at 25% 25%, rgba(139, 0, 0, 0.2) 0%, transparent 50%);
+            background-size: 800% 800%;
+        }
+        
+        .playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .immortal-card {
+            background: linear-gradient(145deg, #1e1e1e 0%, #0f0f0f 100%);
+            border: 1px solid rgba(139, 0, 0, 0.5);
+            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .immortal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(139, 0, 0, 0.4);
+        }
+        
+        .immortal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 65%, rgba(139, 0, 0, 0.2) 100%);
+            z-index: 1;
+        }
+        
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .glow {
+            text-shadow: 0 0 10px rgba(199, 0, 0, 0.7);
+        }
+        
+        .flame {
+            position: relative;
+        }
+        
+        .flame::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 30px;
+            background: radial-gradient(ellipse at center, rgba(205, 92, 92, 0.8) 0%, rgba(139, 0, 0, 0) 70%);
+            border-radius: 50%;
+            filter: blur(5px);
+            animation: flicker 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes flicker {
+            0%, 100% { opacity: 0.8; width: 80%; }
+            50% { opacity: 1; width: 85%; }
+        }
+        
+        .text-gradient {
+            background: linear-gradient(90deg, #e5a117, #d44d5c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .scroll-content {
+            max-height: 400px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(139, 0, 0, 0.5) transparent;
+        }
+        
+        .scroll-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .scroll-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .scroll-content::-webkit-scrollbar-thumb {
+            background-color: rgba(139, 0, 0, 0.5);
+            border-radius: 20px;
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="parallax min-h-screen flex items-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-black bg-opacity-70"></div>
+        <div class="relative z-10 container mx-auto px-4 py-20 text-center">
+            <h1 class="text-6xl md:text-8xl font-bold mb-6 glow playfair">
+                <span class="text-gradient">Chiranjivis</span>
+            </h1>
+            <h2 class="text-3xl md:text-5xl font-semibold mb-8 animate__animated animate__fadeInUp">The Immortals of Kali Yuga</h2>
+            <p class="text-xl md:text-2xl max-w-4xl mx-auto mb-12 animate__animated animate__fadeInUp animate__delay-1s">
+                In the turbulent age of Kali, these seven divine beings walk the earth, safeguarding Dharma until the dawn of a new Satya Yuga
+            </p>
+            <div class="animate__animated animate__fadeInUp animate__delay-2s">
+                <button id="scrollBtn" class="px-8 py-4 bg-gradient-to-r from-red-800 to-red-600 rounded-full text-white font-bold text-lg hover:from-red-700 hover:to-red-500 transition-all">
+                    Witness the Immortals
+                </button>
+            </div>
+        </div>
+        <img src="https://placehold.co/1920x1080" alt="Armageddon landscape with burning skies and ancient temples standing amidst destruction" class="absolute top-0 left-0 w-full h-full object-cover -z-0 opacity-30" />
+    </div>
+
+    <!-- Kali Yuga Warning -->
+    <div class="py-16 px-4 bg-gradient-to-b from-black via-red-900/20 to-black">
+        <div class="container mx-auto max-w-6xl text-center">
+            <h2 class="text-4xl font-bold mb-8 playfair glow animate__animated" id="kaliYugaTitle">The Age of Kali Yuga</h2>
+            <div class="bg-black bg-opacity-50 p-8 rounded-xl border border-red-900/50">
+                <p class="text-xl leading-relaxed mb-6 animate__animated">
+                    We stand in the dark age of Kali Yuga, where virtue diminishes and darkness grows. According to sacred texts, this is the final age before the cosmic cycle renews. During these tumultuous times, the seven Chiranjivis remain on Earth as divine protectors of Dharma, preserving sacred knowledge and maintaining cosmic balance.
+                </p>
+                <p class="text-xl leading-relaxed animate__animated">
+                    Their presence serves as a beacon of hope, a promise that righteousness, though diminished, will never entirely disappear from this world. They await the coming of Kalki, the final avatar of Vishnu, who will herald the end of this age and the dawn of a new Satya Yuga.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chiranjivis Grid -->
+    <div class="container mx-auto px-4 py-20" id="chiranjivisSection">
+        <h2 class="text-5xl font-bold text-center mb-20 playfair">
+            <span class="text-gradient">The Seven Immortals</span>
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+            <!-- Ashwatthama -->
+            <div class="immortal-card rounded-xl overflow-hidden animate__animated">
+                <div class="relative overflow-hidden h-80">
+                    <img src="https://placehold.co/800x600" alt="Ashwatthama the immortal warrior with glowing forehead gem, wearing armor and carrying weapons in a battle stance with dark energy swirling around him" class="w-full h-full object-cover" />
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                        <h3 class="text-3xl font-bold flame">Ashwatthama</h3>
+                        <p class="text-red-300">The Cursed Immortal</p>
+                    </div>
+                </div>
+                <div class="p-6 scroll-content">
+                    <p class="mb-4">Born to Dronacharya and Kripi, Ashwatthama is the mighty warrior cursed with immortality by Krishna for his heinous slaughter of the Upapandavas and attempted murder of Parikshit in the womb of Uttara.</p>
+                    <p class="mb-4">His name means "the voice like a horse," given because at birth he made sounds resembling a horse. He is the avatar of one of the eight Rudras and possesses immense power, particularly through the gem on his forehead which granted him protection from disease, hunger, and weapons.</p>
+                    <p class="mb-4">Cursed to wander the earth for 3,000 years, suffering from incurable diseases and wounds that never heal, he remains a solitary figure. Some texts suggest he meditates in the forests of the Himalayas, while others claim he wanders endlessly, witnessing the decline of humanity through Kali Yuga.</p>
+                    <p class="mb-4">In modern times, there are occasional reported sightings of a mysterious, tall figure with a festering wound on his forehead, always appearing in times of great calamity or before important spiritual events. Some believe he appears to warn sages or test the devotion of seekers.</p>
+                    <p>As the avatar of Rudra, Ashwatthama maintained strict brahmacharya throughout his life. Some scriptures suggest that at the end of Kali Yuga, he will approach Lord Shiva for forgiveness and redemption, after which Shiva will liberate him from the curse.</p>
+                </div>
+            </div>
+
+            <!-- Mahabali -->
+            <div class="immortal-card rounded-xl overflow-hidden animate__animated">
+                <div class="relative overflow-hidden h-80">
+                    <img src="https://placehold.co/800x600" alt="King Mahabali in royal attire standing before golden palaces, being blessed by Vamana avatar of Vishnu, with a majestic and divine aura" class="w-full h-full object-cover" />
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                        <h3 class="text-3xl font-bold flame">Mahabali</h3>
+                        <p class="text-red-300">The Benevolent Asura King</p>
+                    </div>
+                </div>
+                <div class="p-6 scroll-content">
+                    <p class="mb-4">The righteous asura king Mahabali, grandson of Prahlada, was a just and beloved ruler whose empire extended across heaven and earth. When his power became too great, Vishnu incarnated as Vamana to restore cosmic balance under the pretext of testing Mahabali's devotion.</p>
+                    <p class="mb-4">Though granted a boon to visit his people once a year (celebrated as Onam), Mahabali technically remains immortal, confined to the netherworld (Patala) as its ruler. His devotion was so great that he was granted higher status than even Indra, and was permitted to appoint his own devas to govern the celestial regions.</p>
+                    <p class="mb-4">In Kerala traditions, Mahabali is revered as the ideal king who ruled during a golden age where there was no discrimination, crime, or deceit. Even in exile, he continues to bless his people, and during annual homecoming (Onam), the entire state transforms as if welcoming back their beloved king.</p>
+                    <p class="mb-4">Some texts suggest Mahabali's banishment symbolizes the temporary suppression of divine qualities during Kali Yuga. At the end of this age, Mahabali will return as the ruler of the new Satya Yuga, bringing back his golden age of righteousness to earth.</p>
+                    <p>Legends tell that when Vishnu, as Narayana revealed his true form to Mahabali, the king attained moksha (liberation). However, he begged to be allowed to retain his physical form and continue serving the cosmic order, making him one of the seven deathless beings.</p>
+                </div>
+            </div>
+
+            <!-- Vyasa -->
+            <div class="immortal-card rounded-xl overflow-hidden animate__animated">
+                <div class="relative overflow-hidden h-80">
+                    <img src="https://placehold.co/800x600" alt="Maharishi Ved Vyasa meditating beside the Ganga river with sacred texts floating around him and a divine glow emanating from his body" class="w-full h-full object-cover" />
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                        <h3 class="text-3xl font-bold flame">Ved Vyasa</h3>
+                        <p class="text-red-300">The Cosmic Arranger of Vedas</p>
+                    </div>
+                </div>
+                <div class="p-6 scroll-content">
+                    <p class="mb-4">Krishna Dvaipayana, known as Veda Vyasa, is considered the immortal compiler of the Vedas, author of the Mahabharata, and one of the 18 major Puranas. He is regarded as one of the seven immortals who appears in every age to reorganize the Vedas for that yuga's understanding.</p>
+                    <p class="mb-4">Born to sage Parashara and Satyavati, Vyasa is both ancestor and relative to many key figures in the Mahabharata. His complexion (meaning 'island-born') refers to his birth on an island in the Yamuna river. He continues to exist in subtle form, appearing to sages and scholars when the knowledge of Dharma needs preservation.</p>
+                    <p class="mb-4">Some texts suggest Vyasa resides in the Himalayas, continuing his meditation and study. More remarkably, he has appeared throughout history in various forms - as Shankara to revive Advaita Vedanta, as Vallabha to establish Pushtimarg, and will continue to appear whenever the knowledge of the Vedas is in danger of being lost.</p>
+                    <p class="mb-4">Vyasa's Ashram in Badrinath is believed to be both a physical location and a timeless space that realized yogis can access. Pilgrims report seeing an elderly sage matching Vyasa's description near the same cave where Ganesha is said to have written the Mahabharata from his dictation centuries ago.</p>
+                    <p>According to some Puranas, Vyasa has taken on the responsibility of being the eternal bridge between human understanding and divine knowledge, adapting the essential truths for each age. His final appearance will be as a powerful sage during the apocalyptic events at the end of Kali Yuga.</p>
+                </div>
+            </div>
+
+            <!-- Hanuman -->
+            <div class="immortal-card rounded-xl overflow-hidden animate__animated">
+                <div class="relative overflow-hidden h-80">
+                    <img src="https://placehold.co/800x600" alt="Lord Hanuman in powerful form with flaming aura, flying across a stormy sky with mountains in the background, carrying the Sanjeevani mountain" class="w-full h-full object-cover" />
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                        <h3 class="text-3xl font-bold flame">Hanuman</h3>
+                        <p class="text-red-300">The Divine Messenger</p>
+                    </div>
+                </div>
+                <div class="p-6 scroll-content">
+                    <p class="mb-4">The son of wind god Vayu and Anjana, Hanuman is Rama's greatest devotee and continues to live eternally to serve Vishnu's avatars. He embodies devotion, selfless service, and the pinnacle of yogic prowess. His immortality was granted by multiple boons - from Brahma, Surya, Indra, and Rama himself.</p>
+                    <p class="mb-4">Ancient texts describe how Hanuman can change his size at will, fly at incredible speeds, and lift enormous weights. He is said to still appear to devotees in times of sincere need, sometimes in human form, sometimes as a monkey, other times invisibly - responding to prayers and the chanting of Rama's name.</p>
+                    <p class="mb-4">Many yogis claim to have met Hanuman in the jungles or during deep meditation. Some ashrams preserve ancient trees with unusual markings said to be his footprints. There are also mysterious accounts of an enormous red figure seen flying at night, especially around Narasimha shrines and sites connected to Rama.</p>
+                    <p class="mb-4">According to some versions, Hanuman lives in the Himalayas and recites the Ramayana continuously, with rocks that echo the chant in rhythm. Other traditions hold that he dwells in Patala (the netherworld), guarding the entrance to Rasatala where the Nagas live, ensuring cosmic balance between subterranean and surface worlds.</p>
+                    <p>At the end of Kali Yuga, Hanuman will play a crucial role in establishing Dharma once again. Some scriptures suggest he will serve as the charioteer for Kalki, while others state he will gather all righteous beings to safety before the great dissolution. His eternal presence ensures that pure devotion never completely vanishes from the world.</p>
+                </div>
+            </div>
+
+            <!-- Vibhishana -->
+            <div class="immortal-card rounded-xl overflow-hidden animate__animated">
+                <div class="relative overflow-hidden h-80">
+                    <img src="https://placehold.co/800x600" alt="Vibhishana in royal attire holding the Pushpaka Vimana, standing in Lanka with golden palaces and ocean in background" class="w-full h-full object-cover" />
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                        <h3 class="text-3xl font-bold flame">Vibhishana</h3>
+                        <p class="text-red-300">The Righteous Rakshasa King</p>
+                    </div>
+                </div>
+                <div class="p-6 scroll-content">
+                    <p class="mb-4">The younger brother of Ravana, Vibhishana was the noble rakshasa who sided with Rama during the war of Lanka. Though born to the demon clan, his heart always inclined toward dharma. After Ravana's defeat, Rama crowned him king of Lanka and granted him eternal life to rule righteously.</p>
+                    <p class="mb-4">Vibhishana's immortality is unique in that his physical form continues to inhabit Lanka (often identified with modern Sri Lanka), ruling a kingdom of rakshasas who have turned to righteous ways. Some legends suggest he still governs, having become skilled in statecraft beyond any mortal king, while others claim he withdrew from active rulership to meditate on Rama.</p>
+                    <p class="mb-4">There are temples in Sri Lanka that claim Vibhishana as their unseen guardian. Others believe he lingers in subtle form in certain sacred groves, appearing only to the most devout or during times when Lanka faces great danger. Some reports describe a tall figure with golden ornaments appearing in dreams to warn of coming disasters.</p>
+                    <p class="mb-4">According to some interpretations, Vibhishana's continued existence represents the potential for redemption even in those born to darkness. His palace is said to contain libraries of lost knowledge from Satya Yuga, which he protects until the time is right for humanity to receive it again.</p>
+                    <p>The Bengali sage Aurobindo alluded to Vibhishana as representing the "higher reason that submits to Divine Truth" in psychological terms. At the end of the current cosmic cycle, Vibhishana will return Pushpaka Vimana to its original divine owners and merge back into Vishnu's form.</p>
+                </div>
+            </div>
+
+            <!-- Kripa -->
+            <div class="immortal-card rounded-xl overflow-hidden animate__animated">
+                <div class="relative overflow-hidden h-80">
+                    <img src="https://placehold.co/800x600" alt="Guru Kripa in meditation with bow and arrows beside him, sitting in a forest clearing at dusk with spiritual glow" class="w-full h-full object-cover" />
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                        <h3 class="text-3xl font-bold flame">Kripa</h3>
+                        <p class="text-red-300">The Eternal Teacher</p>
+                    </div>
+                </div>
+                <div class="p-6 scroll-content">
+                    <p class="mb-4">Born from the semen of sage Sharadvan which fell on a clump of reeds, Kripa and his twin sister Kripi were adopted by King Shantanu. He became the royal teacher of the Kuru dynasty, instructing both the Pandavas and Kauravas, making him the link between generations.</p>
+                    <p class="mb-4">Kripa's immortality was granted for his unwavering adherence to dharma, even when teaching both sides of a future conflict. As one of the few survivors of the Kurukshetra war, he served as a counselor to Parikshit. He then vanished into the Himalayas, continuing to impart knowledge to worthy disciples who could find his hidden ashram.</p>
+                    <p class="mb-4">Some Naga sadhus claim lineage from Kripa, preserving martial and spiritual knowledge. There are also reports of an ancient warrior monk matching Kripa's description appearing at critical moments in Indian history - opposing Alexander's general in battle, training warriors against Islamic invaders, or advising Rajput kings at their death.</p>
+                    <p class="mb-4">Kripa's longevity represents the eternal nature of true knowledge (vidya) and righteousness. Some believe he maintains a secret school where the complete sciences from previous yugas are preserved - including advanced merits of archery, medicine, astrology, and mystical warfare techniques lost to modern humanity.</p>
+                    <p>At the end of Kali Yuga, Kripa will emerge from seclusion to train Kalki's army, preparing them for the final battle against adharma. Some texts suggest he will have perfected techniques allowing mortals to combat supernatural forces. After fulfilling this role, he will be released along with the other Chiranjivis when Dharma is restored.</p>
+                </div>
+            </div>
+
+            <!-- Parashurama -->
+            <div class="immortal-card rounded-xl overflow-hidden animate__animated">
+                <div class="relative overflow-hidden h-80">
+                    <img src="https://placehold.co/800x600" alt="Bhargava Rama in furious form with axe, standing on battlefield with defeated warriors around him and storm clouds brewing" class="w-full h-full object-cover" />
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                        <h3 class="text-3xl font-bold flame">Parashurama</h3>
+                        <p class="text-red-300">The Warrior Sage</p>
+                    </div>
+                </div>
+                <div class="p-6 scroll-content">
+                    <p class="mb-4">The sixth avatar of Vishnu, Parashurama (Rama with the axe) is the bridge between preceding ages and our current cycle of yugas. Unlike other avatars who return to their divine abode, Parashurama was granted immortality to continue his tapas and martial training.</p>
+                    <p class="mb-4">He resides on Mount Mahendra performing austerities, emerging only to teach worthy students or when cosmic balance is threatened. He famously taught Bhishma, Drona, and Karna, shaping generations of warriors. Some Puranas suggest he discovers and trains each Vishnu avatar in divine weaponry and strategies.</p>
+                    <p class="mb-4>">Reports from Western India describe encounters with a fearsome ascetic matching Parashurama's description - sometimes meditating underwater for months, other times cutting down trees with his axe to reclaim land from the sea (a symbolic act connected to the Konkan legend where he pushed the shoreline westward).</p>
+                    <p class="mb-4>">Some travelers claim to have found an ancient forest clearing where weapons train themselves mid-air, responding to mental commands - said to be where Parashurama preserves higher martial knowledge for the end times. Others report seeing a blinding light moving at impossible speeds over the Arabian Sea around the time of new moon.</p>
+                    <p>Tradition holds that Parashurama will be the martial teacher of Kalki avatar, training him in all celestial weapons and battle strategies needed to cleanse earth of unrighteousness. After this final duty, he will voluntarily enter his own axe, returning it to Shiva and ending his immortal existence at the dawn of the next Satya Yuga.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cosmic Connection -->
+    <div class="py-20 px-4 bg-black bg-opacity-60">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-4xl font-bold mb-12 text-center playfair glow">The Chiranjivis in the Cosmic Drama</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="animate__animated">
+                    <h3 class="text-2xl font-bold mb-4 text-red-300">Their Role in Kali Yuga</h3>
+                    <p class="text-lg leading-relaxed mb-6">
+                        The seven immortals serve as anchors of Dharma during Kali Yuga, each playing a distinct role in maintaining cosmic balance. Ashwatthama represents the consequences of uncontrolled wrath, while Hanuman embodies pure devotion. Vyasa preserves knowledge, Kripa teaches righteousness, Parashurama maintains martial prowess, Vibhishana demonstrates redemption, and Mahabali safeguards prosperity.
+                    </p>
+                    <p class="text-lg leading-relaxed">
+                        Together, they form a protective field around worldly existence, ensuring Dharma never completely disappears. While they mostly remain hidden, their subtle presence in the collective consciousness prevents the total collapse of moral order predicted for this age.
+                    </p>
+                </div>
+                
+                <div class="animate__animated">
+                    <h3 class="text-2xl font-bold mb-4 text-red-300">Eternal Watch Until the End</h3>
+                    <p class="text-lg leading-relaxed mb-6">
+                        Scripture states these seven will remain until the apocalyptic end of the current cosmic cycle. Some will fight alongside Kalki during the final battle, others will guide survivors through the transition into Satya Yuga, while those burdened by curses will finally find release. Their accumulated wisdom over millennia makes them living libraries of every past age.
+                    </p>
+                    <p class="text-lg leading-relaxed">
+                        At the critical moment when Dharma hangs by a thread, the collective action of these immortals will tip the cosmic scales, ensuring the cycle renews properly and divinity returns to earth in full measure once more.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- End Times Prophecy -->
+    <div class="relative py-32 px-4 overflow-hidden">
+        <div class="absolute inset-0 bg-black bg-opacity-80"></div>
+        <img src="https://placehold.co/1920x1080" alt="Apocalyptic vision of the end of Kali Yuga with Kalki Avatar riding a white horse through burning cities towards a golden dawn" class="absolute top-0 left-0 w-full h-full object-cover -z-10" />
+        <div class="relative z-10 container mx-auto max-w-4xl text-center">
+            <h2 class="text-5xl font-bold mb-8 playfair glow">The Final Dawn Awaits</h2>
+            <p class="text-xl mb-10 leading-relaxed">
+                When the darkness of Kali Yuga becomes unbearable and virtue nearly extinct, when falsehood reigns as truth and cruelty masquerades as justice - then will Kalki, the final avatar, ride forth on his white horse Devadatta. The seven Chiranjivis shall arise from their hidden realms to aid in restoring cosmic order.
+            </p>
+            <button class="px-8 py-4 bg-gradient-to-r from-red-800 to-red-600 rounded-full text-white font-bold text-lg hover:from-red-700 hover:to-red-500 transition-all animate-bounce">
+                The Cycle Continues
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 px-4 border-t border-red-900/30">
+        <div class="container mx-auto text-center">
+            <p class="text-red-400 mb-6">
+                "The eternal ones witness every age, for they are the keepers of time's deepest secrets."
+            </p>
+            <p class="text-gray-500">
+                ©2024 Sanatana Dharma • All cosmic knowledge preserved • The wheel turns eternal
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animation
+        document.getElementById('scrollBtn').addEventListener('click', function() {
+            document.getElementById('chiranjivisSection').scrollIntoView({
+                behavior: 'smooth'
+            });
+            
+            // Add animations to each card when scrolled to
+            const cards = document.querySelectorAll('.immortal-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('animate__fadeInUp');
+                }, index * 200);
+            });
+        });
+        
+        // Floating animation for headings
+        const titles = document.querySelectorAll('.flame');
+        titles.forEach(title => {
+            title.classList.add('floating');
+        });
+        
+        // Parallax effect
+        window.addEventListener('scroll', function() {
+            const scrollPosition = window.pageYOffset;
+            const parallaxElement = document.querySelector('.parallax');
+            parallaxElement.style.backgroundPositionY = -(scrollPosition * 0.5) + 'px';
+            
+            // Kali Yuga title animation
+            const kaliYugaTitle = document.getElementById('kaliYugaTitle');
+            if (isInViewport(kaliYugaTitle) && !kaliYugaTitle.classList.contains('animate__fadeInDown')) {
+                kaliYugaTitle.classList.add('animate__fadeInDown');
+            }
+        });
+        
+        function isInViewport(element) {
+            const rect = element.getBoundingClientRect();
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+            );
+        }
+        
+        // Background animation
+        let angle = 0;
+        setInterval(() => {
+            angle += 0.2;
+            const x = 50 + Math.sin(angle) * 10;
+            const y = 50 + Math.cos(angle) * 10;
+            document.body.style.backgroundPosition = `${x}% ${y}%`;
+        }, 50);
+    </script>
+</body>
+</html>
